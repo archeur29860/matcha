@@ -54,7 +54,10 @@ CREATE TABLE IF NOT EXISTS pictures (
   CONSTRAINT fk_user
     FOREIGN KEY (user_id)
     REFERENCES users(id)
-    ON DELETE CASCADE
+    ON DELETE CASCADE,
+
+  CONSTRAINT pk_pictures
+    PRIMARY KEY (user_id, index)
 );
 
 
@@ -113,7 +116,7 @@ CREATE TABLE IF NOT EXISTS matches (
 CREATE TABLE IF NOT EXISTS chat (
   id UUID NOT NULL,
   from_user_id UUID NOT NULL,
-  message VARCHAR,
+  message VARCHAR NOT NULL,
   sended_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   is_read BOOLEAN DEFAULT false,
 

@@ -12,12 +12,10 @@ const userStore = useUserStore()
 onMounted(() => {
   if (route.path === '/home') {
     activeItem.value = 'discover'
-  } else if (route.path === '/') {
+  } else if (route.path === '/interaction_history') {
     activeItem.value = 'history'
-  } else if (route.path === '/') {
+  } else if (route.path === '/conv_browser') {
     activeItem.value = 'matches'
-  } else if (route.path === '/') {
-    activeItem.value = 'messages'
   } else if (route.path === `/profile/${userStore.id}`) {
     activeItem.value = 'profile'
   }
@@ -35,21 +33,17 @@ const navigation = [
     label: 'History',
     icon: '♡',
     path: '/interaction_history',
+<<<<<<< HEAD
     badge: 11
+=======
+>>>>>>> fc579c9c71000ad5e4b5b372f3c583705d7a8255
   },
   {
     id: 'matches',
     label: 'Matchs',
     icon: '♥',
-    path: '/',
+    path: '/conv_browser',
     badge: 3
-  },
-  {
-    id: 'messages',
-    label: 'Messages',
-    icon: '◌',
-    path: '/',
-    badge: 5
   },
   {
     id: 'profile',

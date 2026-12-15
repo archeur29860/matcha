@@ -120,3 +120,77 @@ def define_high_low_user_id(user_id_one, user_id_two):
     if user_id_one > user_id_two:
         return user_id_one, user_id_two
     return user_id_two, user_id_one
+
+def get_matches(user_id):
+    db = get_db()
+
+    try:
+        with db.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT * FROM matches
+                WHERE
+                user_low_id = %s OR
+                user_high_id = %s
+                """,
+                (
+                    user_id,
+                    user_id,
+                ),
+            )
+
+            matches = cursor.fetchall()
+
+            return matches
+
+    except Exception:
+        db.rollback()
+        raise
+
+def get_user_inf_from_match(match, user_id):
+    db = get_db()
+    
+    matched_user_id = (
+        match["user_high_id"]
+        if match["user_low_id"] == user_id
+        else match["user_low_id"]
+    )
+    
+    try:
+        with db.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT
+                    u.id AS user_id,
+                    u.username,
+                    u.is_online,
+                    pic.url AS main_pic
+                FROM users u
+                JOIN userProfile p
+                    ON p.user_id = u.id
+                LEFT JOIN pictures pic
+                    ON pic.user_id = u.id
+                    AND pic.index = p.picture_profile_index
+                WHERE u.id = %s;
+                """,
+                (
+                    matched_user_id,
+                ),
+            )
+            
+            user_res = cursor.fetchone()
+
+            
+            return {
+                "id": match["id"],
+                "user_low_id": match["user_low_id"],
+                "user_high_id": match["user_high_id"],
+                "user_id": user_res["user_id"],
+                "username": user_res["username"],
+                "is_online": user_res["is_online"],
+                "main_pic": user_res["main_pic"]
+            }
+
+    except Exception:
+        db.rollback()
+        raise
