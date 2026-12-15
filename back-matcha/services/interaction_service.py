@@ -246,7 +246,7 @@ def check_like_between(from_u, to_u):
 
             interaction = cursor_db.fetchone()
 
-            return interaction is not None and interaction[0] == 'Liked'
+            return interaction is not None and interaction == 'Liked'
 
     except Exception:
         raise

@@ -51,13 +51,13 @@ def create_interaction():
     match_created = False
     match_deleted = False
 
-    # if which_interaction=="Liked" and s.check_like_between(to_user_id, from_user_id):
-    #     result_match = sm.create_match(from_user_id, to_user_id)
-    #     match_created = True
+    if which_interaction=="Liked" and s.check_like_between(to_user_id, from_user_id):
+        result_match = sm.create_match(from_user_id, to_user_id)
+        match_created = True
 
-    # elif which_interaction=="Unlike" and sm.check_match_between(to_user_id, from_user_id):
-    #     result_match = sm.delete_match(from_user_id, to_user_id)
-    #     match_deleted = True
+    elif which_interaction=="Unlike" and sm.check_match_between(to_user_id, from_user_id):
+        result_match = sm.delete_match(from_user_id, to_user_id)
+        match_deleted = True
 
 
     return success({
