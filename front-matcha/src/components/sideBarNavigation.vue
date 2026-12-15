@@ -21,6 +21,11 @@ onMounted(() => {
   }
 })
 
+async function handleclick() {
+  userStore.logout
+  await router.push('/login')
+}
+
 const navigation = [
   {
     id: 'discover',
@@ -123,9 +128,9 @@ const selectItem = (id:string, path:string) => {
       <button
         type="button"
         class="more-button"
-        aria-label="Plus d'options"
+        @click="handleclick";
       >
-        ⋯
+        ⏻
       </button>
 
     </div>

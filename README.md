@@ -176,6 +176,10 @@ header or footer:
 
 - vee validate :
     - https://www.shadcn-vue.com/docs/forms/vee-validate
+    - https://www.youtube.com/watch?v=9IFwH2b4aF0
 
 - flask :
     - https://flask-socketio.readthedocs.io/en/latest/getting_started.html
+
+- unicode: 
+    - https://fr.wikipedia.org/wiki/Table_des_caract%C3%A8res_Unicode/U2300
