@@ -34,7 +34,7 @@ def get_user_profile_by_id_with_pictures(user_id: str) -> dict:
                     up.gender,
                     up.gender_pref,
                     up.bio,
-                    up.popularity,ConflictError
+                    up.popularity,
                     (
                         SELECT JSON_AGG(
                             JSON_BUILD_OBJECT(
@@ -69,7 +69,7 @@ def get_user_profile_by_id_with_pictures(user_id: str) -> dict:
 
                 WHERE up.user_id = %s
                 """, (user_id,))
-            ConflictError
+            # ConflictError
             userProfileResult = cursor.fetchone()
 
             if not userProfileResult:
