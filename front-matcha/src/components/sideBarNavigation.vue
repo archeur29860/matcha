@@ -35,7 +35,7 @@ const navigation = [
     label: 'History',
     icon: '♡',
     path: '/interaction_history',
-    badge: 8
+    badge: 11
   },
   {
     id: 'matches',
@@ -55,7 +55,7 @@ const navigation = [
     id: 'profile',
     label: 'Mon profil',
     icon: '♙',
-    path: `/profile/${userStore.id}/`
+    path: `/settings/`
   }
 ]
 

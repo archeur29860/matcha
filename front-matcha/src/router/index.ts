@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import TestPageChedo from '../vues/testPageChedo.vue'
 import TestPageMinotte from '../vues/testPageMinotte.vue'
-
 import DemoTestInteraction from '@/vues/demos/demoTestInteraction.vue'
 import DemoTestBlocked from '@/vues/demos/demoTestBlocked.vue'
 import AppLayout from '@/vues/navigation/appLayout.vue'
@@ -9,7 +8,6 @@ import HomePage from '@/vues/navigation/HomePage.vue'
 import ProfileViewer from '@/vues/navigation/ProfileViewer.vue'
 import InteractionHistory from '@/vues/InteractionHistory.vue'
 import LoginPage from '@/vues/auth/LoginPage.vue'
-import SocketTest from '@/components/SocketTest.vue';
 import SignupPage from '@/vues/auth/SignupPage.vue'
 import ProfilePage from '@/vues/auth/ProfilePage.vue'
 
@@ -39,11 +37,6 @@ const router = createRouter({
           path: 'blocked',
           name: 'blocked-demo',
           component: DemoTestBlocked,
-        },
-        {
-          path: '/socket-test',
-          name: 'SocketTest',
-          component: SocketTest,
         },
       ],
     },
