@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import InteractionCard from '../components/interactionCard.vue'
+import InteractionCard from '@/components/interactionCard.vue'
 
 import {
   get_list_interaction_to,

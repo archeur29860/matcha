@@ -34,3 +34,14 @@ export async function get_chat(chat_id:string) {
 
     return data;
 }
+
+export async function get_matches(user_id:string) {
+    const response = await fetch(`http://localhost:5000/api/matches/${user_id}/`)
+
+    const data = await response.json()
+
+    if (!response.ok) {
+        console.error('Erreur HTTP:', response.status, data.error);
+    }
+    return data
+}

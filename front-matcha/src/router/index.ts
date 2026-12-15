@@ -7,10 +7,11 @@ import DemoTestBlocked from '@/vues/demos/demoTestBlocked.vue'
 import AppLayout from '@/vues/navigation/appLayout.vue'
 import HomePage from '@/vues/navigation/HomePage.vue'
 import ProfileViewer from '@/vues/navigation/ProfileViewer.vue'
-import InteractionHistory from '@/vues/InteractionHistory.vue'
+import InteractionHistory from '@/vues/navigation/InteractionHistory.vue'
 import LoginPage from '@/vues/auth/LoginPage.vue'
 import SocketTest from '@/components/SocketTest.vue';
 import SignupPage from '@/vues/auth/SignupPage.vue'
+import ConvBrowser from '@/vues/navigation/ConvBrowser.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -71,6 +72,11 @@ const router = createRouter({
           name: 'interaction-history',
           component: InteractionHistory
         },
+        {
+          path: 'conv_browser',
+          name: 'conv_broser',
+          component: ConvBrowser
+        }
       ]
     },
     {
