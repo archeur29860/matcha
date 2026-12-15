@@ -33,10 +33,8 @@ const navigation = [
     label: 'History',
     icon: '♡',
     path: '/interaction_history',
-<<<<<<< HEAD
     badge: 11
-=======
->>>>>>> fc579c9c71000ad5e4b5b372f3c583705d7a8255
+
   },
   {
     id: 'matches',
