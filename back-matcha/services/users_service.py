@@ -115,3 +115,23 @@ def modify_user(dict_info: dict) -> dict:
     except Exception:
         db.rollback()
         raise
+
+def set_user_online(user_id, is_online : bool):
+    db = get_db()
+
+    try:
+        with db.cursor() as cursor:
+            cursor.execute(
+                """
+                UPDATE users
+                SET is_online = %s,
+                    last_connection = NOW()
+                WHERE id = %s
+                """,
+                (is_online, user_id),
+            )
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise

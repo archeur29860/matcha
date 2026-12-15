@@ -2,8 +2,8 @@ from flask import Blueprint, request
 import services.users_service as u
 from utils.validate import validate_len_string, validate_uuid, validate_password
 from utils.response import success
-from utils.exceptions import ValidationError
-from utils.response import success
+from utils.exceptions import ValidationError, AppError
+
 
 users_bp = Blueprint("users", __name__, url_prefix="/api/users")
 
@@ -12,7 +12,8 @@ users_bp = Blueprint("users", __name__, url_prefix="/api/users")
 
 def validate_user_fields(data):
     if not isinstance(data, dict):
-        return None, ({"error": "JSON body required"}, 400)
+        raise ValidationError("JSON body required")
+        # return None, ({"error": "JSON body required"}, 400)
 
     required_fields = [
         "email",
@@ -26,34 +27,24 @@ def validate_user_fields(data):
 
     for field in required_fields:
         if field not in data:
-            return None, (
-                {"error": f"The field '{field}' is required"},
-                400
-            )
+            raise ValidationError("field '{field}' required")
 
         field_content = data[field]
 
         if not isinstance(field_content, str):
-            return None, (
-                {"error": f"{field} must be a string"},
-                400
-            )
+            raise ValidationError("field '{field}' must be a string")
 
         field_content = field_content.strip()
 
         if not field_content:
-            return None, (
-                {"error": f"{field} cannot be empty"},
-                400
-            )
+            raise ValidationError("field '{field}' required")
 
         if field in ("email", "password"):
             validate_len_string(field_content, field, 255)
         else:
             validate_len_string(field_content, field, 50)
+        all_field_content[field] = field_content
 
-
-    all_field_content[field] = field_content
     validate_password(all_field_content["password"],
         all_field_content["username"],
         all_field_content["first_name"],

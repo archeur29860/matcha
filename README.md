@@ -174,5 +174,8 @@ header or footer:
 - Faker : 
     - https://faker.readthedocs.io/en/master/locales/ar_AA.html#faker.providers.internet.ar_AA.Provider.user_name
 
-- vee validate
+- vee validate :
     - https://www.shadcn-vue.com/docs/forms/vee-validate
+
+- flask :
+    - https://flask-socketio.readthedocs.io/en/latest/getting_started.html

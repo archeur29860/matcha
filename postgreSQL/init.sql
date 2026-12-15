@@ -121,7 +121,7 @@ CREATE TABLE IF NOT EXISTS chat (
   CONSTRAINT fk_chat_id
     FOREIGN KEY (id) 
     REFERENCES matches(id) 
-    ON DELETE CASCADE,
+    ON DELETE CASCADE
 );
 
 ---- BLOCKED -----
@@ -139,7 +139,7 @@ CREATE TABLE IF NOT EXISTS blocked (
     FOREIGN KEY (user_id_blocked)
     REFERENCES users(id)
     ON DELETE CASCADE,
-  
+
   CONSTRAINT unique_block_relation
     UNIQUE (user_id, user_id_blocked)
 );
