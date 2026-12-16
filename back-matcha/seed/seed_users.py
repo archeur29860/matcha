@@ -104,11 +104,12 @@ def user(db_conf, nb_users):
                 password,
                 last_connection,
                 is_online,
-                signaled
+                signaled,
+                is_verified
             )
             VALUES (
                 %s, %s, %s, %s, %s,
-                %s, %s, %s, %s
+                %s, %s, %s, %s, %s
             )
             """,
             (
@@ -121,6 +122,7 @@ def user(db_conf, nb_users):
                 user["last_connection"],
                 user["is_online"],
                 user["signaled"],
+                True,
             ),
         )
         user_ids.append(user["id"])

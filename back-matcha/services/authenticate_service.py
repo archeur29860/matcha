@@ -10,7 +10,8 @@ def get_authenticate_user(email):
             username,
             last_name,
             first_name,
-            password
+            password,
+            is_verified
         FROM users
         WHERE email = %s
     """

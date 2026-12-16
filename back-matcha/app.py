@@ -4,10 +4,10 @@ from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from flask_socketio import SocketIO
+from flask_mail import Mail
 
 from utils.error_handler import register_error_handlers
 from database.connection import close_db
-
 from routes.tags_bp import tags_bp
 from routes.blocked_bp import blocked_bp
 from routes.users_bp import users_bp
@@ -120,3 +120,21 @@ if __name__ == "__main__":
         use_reloader=False,
         log_output=True,
     )
+
+
+# ---------------------------------------------------------------------------
+# Mail
+# ---------------------------------------------------------------------------
+
+
+app.config.update(
+    MAIL_SERVER=os.getenv("MAIL_SERVER", "localhost"),
+    MAIL_PORT=int(os.getenv("MAIL_PORT", 1025)),
+    MAIL_USE_TLS=os.getenv("MAIL_USE_TLS", "false").lower() == "true",
+    MAIL_USE_SSL=False,
+    MAIL_USERNAME=os.getenv("MAIL_USERNAME"),
+    MAIL_PASSWORD=os.getenv("MAIL_PASSWORD"),
+    MAIL_DEFAULT_SENDER=os.getenv("MAIL_DEFAULT_SENDER"),
+)
+app.config["FRONTEND_ORIGIN"] = FRONTEND_ORIGIN
+mail = Mail(app)

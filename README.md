@@ -177,5 +177,11 @@ header or footer:
 - vee validate :
     - https://www.shadcn-vue.com/docs/forms/vee-validate
 
-- flask :
+- Socket :
     - https://flask-socketio.readthedocs.io/en/latest/getting_started.html
+
+
+- Mail:
+    - https://flask-mail.readthedocs.io/en/latest/
+    - https://mailpit.axllent.org/docs/configuration/
+    - https://mailpit.axllent.org/docs/install/docker/
