@@ -13,7 +13,7 @@ def create_match(user_id_one, user_id_two):
                 """
                 INSERT INTO matches (
                     user_low_id,
-                    user_high_id,
+                    user_high_id
                 )
                 VALUES (
                     %s,
@@ -191,6 +191,32 @@ def get_user_inf_from_match(match, user_id):
                 "main_pic": user_res["main_pic"]
             }
 
+    except Exception:
+        db.rollback()
+        raise
+
+def check_match_between(user_id_one, user_id_two):
+    uid_h, uid_l = define_high_low_user_id(user_id_one, user_id_two)
+    
+    db = get_db()
+    
+    try:
+        with db.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM matches
+                    WHERE user_high_id = %s
+                    AND user_low_id = %s
+                )
+                """,
+                (uid_h, uid_l),
+            )
+
+            result = cursor.fetchone()
+            return result["exists"]
+    
     except Exception:
         db.rollback()
         raise

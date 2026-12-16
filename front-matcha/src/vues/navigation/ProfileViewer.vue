@@ -34,6 +34,8 @@ onMounted(async () => {
     if (!result.success || !result.data) {
       loadError.value = 'Impossible de récupérer le profil.'
       return
+    } else {
+      await new_iteraction(userStore.id, String(route.params.user_id), "Viewed")
     }
 
     const data = result.data

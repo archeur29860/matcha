@@ -235,9 +235,10 @@ def check_like_between(from_u, to_u):
                 """
                 SELECT which_interaction
                 FROM interactions
-                WHERE from_user_id = %s
-                  AND to_user_id = %s
-                  AND which_interaction IN ('Liked', 'Blocked', 'Reported', 'Unliked')
+                WHERE
+                from_user_id = %s
+                AND to_user_id = %s
+                AND which_interaction IN ('Liked', 'Blocked', 'Reported', 'Unliked')
                 ORDER BY created_at DESC
                 LIMIT 1
                 """,
@@ -245,8 +246,7 @@ def check_like_between(from_u, to_u):
             )
 
             interaction = cursor_db.fetchone()
-
-            return interaction is not None and interaction == 'Liked'
+            return interaction.get("which_interaction") == 'Liked'
 
     except Exception:
         raise

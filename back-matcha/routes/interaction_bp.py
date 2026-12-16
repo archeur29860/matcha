@@ -55,7 +55,7 @@ def create_interaction():
         result_match = sm.create_match(from_user_id, to_user_id)
         match_created = True
 
-    elif which_interaction=="Unlike" and sm.check_match_between(to_user_id, from_user_id):
+    elif which_interaction=="Unliked" and sm.check_match_between(to_user_id, from_user_id):
         result_match = sm.delete_match(from_user_id, to_user_id)
         match_deleted = True
 
