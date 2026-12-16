@@ -20,6 +20,8 @@ from routes.situgeo_bp import situgeo_bp
 from routes.chat_bp import chat_bp
 from routes.matches_bp import matches_bp 
 
+from utils.before_request import check_auth
+
 JWT_SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 
 app = Flask(__name__)
@@ -58,6 +60,31 @@ socketio = SocketIO(
 app.config["JWT_SECRET_KEY"] = JWT_SECRET_KEY
 
 jwt = JWTManager(app)
+
+from flask import jsonify
+
+@jwt.invalid_token_loader
+def invalid_token_callback(error_string):
+    print("JWT INVALID:", error_string)
+    return jsonify({
+        "error": "INVALID_TOKEN",
+        "message": error_string
+    }), 422
+
+@jwt.unauthorized_loader
+def missing_token_callback(error_string):
+    print("JWT MISSING:", error_string)
+    return jsonify({
+        "error": "MISSING_TOKEN",
+        "message": error_string
+    }), 401
+
+@jwt.expired_token_loader
+def expired_token_callback(jwt_header, jwt_payload):
+    print("JWT EXPIRED")
+
+app.before_request(check_auth)
+
 # ---------------------------------------------------------------------------
 # Database
 # ---------------------------------------------------------------------------

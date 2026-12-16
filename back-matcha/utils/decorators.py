@@ -20,3 +20,17 @@ def profile_completed(function):
 
     return wrapper
 
+
+def check_blocked(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+
+        print("Avant l'exécution")
+
+        result = func(*args, **kwargs)
+
+        print("Après l'exécution")
+
+        return result
+
+    return wrapper

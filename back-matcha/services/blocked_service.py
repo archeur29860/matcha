@@ -153,3 +153,27 @@ def get_all_blocked_user(
 
     except Exception:
         raise
+
+def is_blocked_by(current_user_id, profile_user_id) -> bool:
+    db = get_db()
+
+    try:
+        with db.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM blocked
+                    WHERE user_id = %s
+                    AND user_id_blocked = %s
+                ) AS exists
+                """,
+                (profile_user_id, current_user_id)
+            )
+
+            result = cursor.fetchone()
+            return bool(result["exists"])
+
+    except Exception:
+        db.rollback()
+        raise

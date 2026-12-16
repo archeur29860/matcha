@@ -22,3 +22,15 @@ export async function login(email:string, password:string){
 
     return data;
 }
+
+export function getAuthHeaders() {
+    const token = localStorage.getItem("token");
+
+    // console.log("Token récupéré :", token);
+    // console.log("Authorization :", `Bearer ${token}`);
+
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+    };
+}
