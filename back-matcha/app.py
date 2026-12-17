@@ -19,6 +19,7 @@ from routes.connected_bp import connected_bp
 from routes.situgeo_bp import situgeo_bp
 from routes.chat_bp import chat_bp
 from routes.matches_bp import matches_bp 
+from routes.suggestions_bp import suggestions_bp 
 
 from utils.before_request import check_auth
 
@@ -106,10 +107,7 @@ app.register_blueprint(pictures_bp)
 app.register_blueprint(situgeo_bp)
 app.register_blueprint(chat_bp)
 app.register_blueprint(matches_bp)
-
-# Ajouter ici le futur blueprint de messagerie :
-# from routes.messages_bp import messages_bp
-# app.register_blueprint(messages_bp)
+app.register_blueprint(suggestions_bp)
 
 # ---------------------------------------------------------------------------
 # Socket events

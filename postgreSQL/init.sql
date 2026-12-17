@@ -181,6 +181,7 @@ CREATE TABLE IF NOT EXISTS localisation (
     CHECK (long BETWEEN -180 AND 180)
 );
 
+
 CREATE OR REPLACE FUNCTION check_chat_from_user()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -201,8 +202,96 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-
 CREATE TRIGGER trg_check_chat_from_user
 BEFORE INSERT OR UPDATE ON chat
 FOR EACH ROW
 EXECUTE FUNCTION check_chat_from_user();
+
+
+--------------------------------------------------
+-- CALCUL DE LA POPULARITÉ
+--------------------------------------------------
+
+CREATE OR REPLACE FUNCTION calculate_user_popularity(p_user_id UUID)
+RETURNS INTEGER AS $$
+DECLARE
+    v_score NUMERIC;
+BEGIN
+    SELECT
+        COUNT(*) FILTER (
+            WHERE which_interaction = 'Liked'
+        ) * 5
+        +
+        COUNT(*) FILTER (
+            WHERE which_interaction = 'Viewed'
+        ) * 0.2
+        -
+        COUNT(*) FILTER (
+            WHERE which_interaction = 'Blocked'
+        ) * 10
+        -
+        COUNT(*) FILTER (
+            WHERE which_interaction = 'Reported'
+        ) * 20
+    INTO v_score
+    FROM interactions
+    WHERE to_user_id = p_user_id;
+
+    RETURN GREATEST(ROUND(v_score), 0)::INTEGER;
+END;
+$$ LANGUAGE plpgsql;
+
+
+--------------------------------------------------
+-- MISE À JOUR AUTOMATIQUE DU PROFIL
+--------------------------------------------------
+
+CREATE OR REPLACE FUNCTION update_user_popularity()
+RETURNS TRIGGER AS $$
+BEGIN
+
+    -- INSERT ou UPDATE
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+
+        UPDATE userProfile
+        SET popularity = calculate_user_popularity(NEW.to_user_id)
+        WHERE user_id = NEW.to_user_id;
+
+    END IF;
+
+    -- DELETE ou changement de destinataire
+    IF TG_OP = 'DELETE'
+       OR (
+           TG_OP = 'UPDATE'
+           AND OLD.to_user_id IS DISTINCT FROM NEW.to_user_id
+       )
+    THEN
+
+        UPDATE userProfile
+        SET popularity = calculate_user_popularity(OLD.to_user_id)
+        WHERE user_id = OLD.to_user_id;
+
+    END IF;
+
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+
+    RETURN NEW;
+
+END;
+$$ LANGUAGE plpgsql;
+
+
+--------------------------------------------------
+-- TRIGGER
+--------------------------------------------------
+
+DROP TRIGGER IF EXISTS trg_update_user_popularity
+ON interactions;
+
+CREATE TRIGGER trg_update_user_popularity
+AFTER INSERT OR UPDATE OR DELETE
+ON interactions
+FOR EACH ROW
+EXECUTE FUNCTION update_user_popularity();
