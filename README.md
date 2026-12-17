@@ -185,3 +185,4 @@ header or footer:
     - https://flask-mail.readthedocs.io/en/latest/
     - https://mailpit.axllent.org/docs/configuration/
     - https://mailpit.axllent.org/docs/install/docker/
+    - https://docs.python.org/3/library/secrets.html

@@ -3,7 +3,7 @@ from flask_mail import Message
 from flask import current_app
 
 
-def send_welcome_verif(email_address: str, token: str):
+def send_welcome_verif(email_address: str, token: str, expire_at):
     base = current_app.config["FRONTEND_ORIGIN"].rstrip("/")
     verify_url = f"{base}/verify?token={quote(token)}"
     msg = Message(
@@ -12,13 +12,15 @@ def send_welcome_verif(email_address: str, token: str):
         body = ("Welcome to Matcha\n\n"
             "to validate your email: \n"
             f"{verify_url}\n\n"
-            "this link expired in 24h."
-            )
+            "this link expired in" 
+            f"{expire_at} min."
+            ),
         html = ("<h2>Welcome to Matcha</h2>"
             "to validate your email: </br>"
             f'<a href="{verify_url}">it\'s me</a></p>'
-            "<p>this link expired in 24h.</p>"
-            )
+            "<p>this link expired in"
+            f"{expire_at} min.</p>"
+            ),
     )
     current_app.extensions["mail"].send(msg)
 

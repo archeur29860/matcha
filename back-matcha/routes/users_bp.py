@@ -3,7 +3,8 @@ import services.users_service as u
 from utils.validate import validate_len_string, validate_uuid, validate_password
 from utils.response import success
 from utils.exceptions import ValidationError, AppError
-
+import services.token_email_service as t
+import services.mail_service as m
 
 users_bp = Blueprint("users", __name__, url_prefix="/api/users")
 
@@ -57,9 +58,13 @@ def validate_user_fields(data):
 def create_user():
     data = request.get_json(silent=True)
     all_field_content, error = validate_user_fields(data)
+    min = 10
     if error:
         return error
     result = u.add_user(all_field_content)
+    token = t.generate_token(min)
+    t.set_verif_token(result["id"], token["token_hash"], token["expire_at"])
+    m.send_welcome_verif(result["email"], token["token"], min)
 
     return success(result, 201)
 

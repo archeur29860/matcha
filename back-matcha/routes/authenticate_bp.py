@@ -1,9 +1,11 @@
 from flask import Blueprint, request
 import services.authenticate_service as s
-from utils.exceptions import ValidationError
+from utils.exceptions import ValidationError,AppError
 from werkzeug.security import check_password_hash
 from utils.response import success
 from flask_jwt_extended import create_access_token
+from services.token_email_service import verify_email_token, resend_email
+
 
 auth_bp = Blueprint(
     "auth",
@@ -33,7 +35,8 @@ def login():
         raise ValidationError("Invalid email or password")
     # if user["password"] != data["password"] :
     #     raise ValidationError("Invalid email or password")
-
+    if not user["is_verified"]:
+        raise AppError("EMAIL_NOT_VERIFIED","Email not verified", 403)
     access_token = create_access_token(
         identity=str(user["id"])
     )
@@ -47,3 +50,13 @@ def login():
             "last_name": user["last_name"],
         }
     })
+
+
+@auth_bp.route("/re-verif", methods=["POST"])
+def resend_verif():
+    data = request.get_json(silent=True)
+    if not data or "email" not in data:
+        raise ValidationError("email is required")
+
+    resend_verification_email(data["email"].strip())
+    return success({"message": "If the account exists, a verification email is sending"})

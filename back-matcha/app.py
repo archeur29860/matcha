@@ -19,6 +19,7 @@ from routes.connected_bp import connected_bp
 from routes.situgeo_bp import situgeo_bp
 from routes.chat_bp import chat_bp
 from routes.matches_bp import matches_bp 
+from routes.verif_email_bp import verif_email_bp
 
 JWT_SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 
@@ -59,6 +60,23 @@ app.config["JWT_SECRET_KEY"] = JWT_SECRET_KEY
 
 jwt = JWTManager(app)
 # ---------------------------------------------------------------------------
+# Mail
+# ---------------------------------------------------------------------------
+
+
+app.config.update(
+    MAIL_SERVER=os.getenv("MAIL_SERVER", "localhost"),
+    MAIL_PORT=int(os.getenv("MAIL_PORT", 1025)),
+    MAIL_USE_TLS=os.getenv("MAIL_USE_TLS", "false").lower() == "true",
+    MAIL_USE_SSL=False,
+    MAIL_USERNAME=os.getenv("MAIL_USERNAME"),
+    MAIL_PASSWORD=os.getenv("MAIL_PASSWORD"),
+    MAIL_DEFAULT_SENDER=os.getenv("MAIL_DEFAULT_SENDER"),
+)
+app.config["FRONTEND_ORIGIN"] = FRONTEND_ORIGIN
+mail = Mail(app)
+
+# ---------------------------------------------------------------------------
 # Database
 # ---------------------------------------------------------------------------
 
@@ -79,10 +97,8 @@ app.register_blueprint(pictures_bp)
 app.register_blueprint(situgeo_bp)
 app.register_blueprint(chat_bp)
 app.register_blueprint(matches_bp)
+app.register_blueprint(verif_email_bp)
 
-# Ajouter ici le futur blueprint de messagerie :
-# from routes.messages_bp import messages_bp
-# app.register_blueprint(messages_bp)
 
 # ---------------------------------------------------------------------------
 # Socket events
@@ -121,20 +137,3 @@ if __name__ == "__main__":
         log_output=True,
     )
 
-
-# ---------------------------------------------------------------------------
-# Mail
-# ---------------------------------------------------------------------------
-
-
-app.config.update(
-    MAIL_SERVER=os.getenv("MAIL_SERVER", "localhost"),
-    MAIL_PORT=int(os.getenv("MAIL_PORT", 1025)),
-    MAIL_USE_TLS=os.getenv("MAIL_USE_TLS", "false").lower() == "true",
-    MAIL_USE_SSL=False,
-    MAIL_USERNAME=os.getenv("MAIL_USERNAME"),
-    MAIL_PASSWORD=os.getenv("MAIL_PASSWORD"),
-    MAIL_DEFAULT_SENDER=os.getenv("MAIL_DEFAULT_SENDER"),
-)
-app.config["FRONTEND_ORIGIN"] = FRONTEND_ORIGIN
-mail = Mail(app)
