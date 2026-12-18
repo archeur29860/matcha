@@ -78,11 +78,12 @@ def verify_email_token(token):
             
 
             if user["expired"]:
-                raise AppError(
-                    code="VERIFICATION_TOKEN_EXPIRED",
-                    message="Verification token expired",
-                    status_code=400,
-                )
+                return {"id": str(user["id"]), "email": user["email"], "already_verified": True}
+                # raise AppError(
+                #     code="VERIFICATION_TOKEN_EXPIRED",
+                #     message="Verification token expired",
+                #     status_code=400,
+                # )
 
             cursor.execute(
                 """
