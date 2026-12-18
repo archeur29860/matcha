@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { ProfileCard } from '@/types/profile'
 
 const props = defineProps<{
@@ -26,6 +26,15 @@ const popularityClass = computed(() => {
 
   return 'low'
 })
+
+const imageError = ref(false)
+
+watch(
+  () => props.profile.image,
+  () => {
+    imageError.value = false
+  }
+)
 </script>
 
 <template>
@@ -33,10 +42,19 @@ const popularityClass = computed(() => {
     <!-- Image -->
     <div class="profile-card__image-wrapper">
       <img
-        :src="'http://localhost:5000/api/pictures/' + profile.image"
-        :alt="`Photo de ${profile.username}`"
-        class="profile-card__image"
-      />
+          v-if="profile.image && !imageError"
+          :src="'http://localhost:5000/api/pictures/' + profile.image"
+          :alt="`Photo de ${profile.username}`"
+          class="profile-card__image"
+          @error="imageError = true"
+        />
+
+        <div v-else class="profile-card__placeholder">
+          <div class="profile-card__placeholder-icon">
+            ♡
+          </div>
+          <span>Aucune photo disponible</span>
+        </div>
 
       <!-- Badge online -->
       <div
@@ -457,6 +475,42 @@ const popularityClass = computed(() => {
 
 .profile-card__action--like:hover {
   box-shadow: 0 10px 24px rgba(233, 95, 128, 0.35);
+}
+
+.profile-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #fff1f4,
+    #f8e3e9
+  );
+
+  color: #b85570;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-card__placeholder-icon {
+  width: 85px;
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 48px;
+  color: #ed8da5;
+
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  border: 1px solid #f5d5df;
 }
 
 /* =========================================

@@ -2,6 +2,7 @@
 from flask import request, jsonify, g
 from flask_jwt_extended import verify_jwt_in_request, get_jwt_identity
 from flask_jwt_extended.exceptions import JWTExtendedException
+from jwt.exceptions import PyJWTError
 
 from services.blocked_service import is_blocked_by
 from utils.response import error
@@ -34,7 +35,7 @@ def check_auth():
         return None
 
     if request.method == "OPTIONS":
-        return None
+        return '', 204
 
     if request.endpoint in PUBLIC_ROUTES:
         # print("ROUTE PUBLIQUE AUTORISÉE :", request.endpoint, flush=True)
@@ -50,7 +51,7 @@ def check_auth():
         verify_jwt_in_request()
         my_uid = get_jwt_identity()
 
-    except JWTExtendedException as e:
+    except (JWTExtendedException, PyJWTError) as e:
         print("JWT ERROR:", repr(e))
         return error("INVALID_TOKEN", str(e), 401)
 

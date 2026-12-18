@@ -295,3 +295,36 @@ AFTER INSERT OR UPDATE OR DELETE
 ON interactions
 FOR EACH ROW
 EXECUTE FUNCTION update_user_popularity();
+
+
+CREATE OR REPLACE FUNCTION check_max_pictures()
+RETURNS TRIGGER AS $$
+DECLARE
+    picture_count INTEGER;
+BEGIN
+    -- Verrouille l'utilisateur pour éviter les insertions concurrentes
+    PERFORM 1
+    FROM users
+    WHERE id = NEW.user_id
+    FOR UPDATE;
+
+    SELECT COUNT(*)
+    INTO picture_count
+    FROM pictures
+    WHERE user_id = NEW.user_id;
+
+    IF picture_count >= 5 THEN
+        RAISE EXCEPTION 'Maximum de 5 photos autorisées par utilisateur'
+            USING
+                ERRCODE = '23514',
+                CONSTRAINT = 'max_pictures';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER max_pictures
+BEFORE INSERT ON pictures
+FOR EACH ROW
+EXECUTE FUNCTION check_max_pictures();

@@ -103,11 +103,13 @@ app.register_blueprint(interaction_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(connected_bp)
 app.register_blueprint(userProfile_bp)
-app.register_blueprint(pictures_bp)
 app.register_blueprint(situgeo_bp)
 app.register_blueprint(chat_bp)
 app.register_blueprint(matches_bp)
 app.register_blueprint(suggestions_bp)
+
+app.config["JWT_SECRET_KEY"] = JWT_SECRET_KEY
+app.register_blueprint(pictures_bp)
 
 # ---------------------------------------------------------------------------
 # Socket events
