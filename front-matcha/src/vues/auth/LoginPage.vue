@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import Input from '@/components/input.vue';
 import { login } from '@/services/api_authenticate';
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import Notification from '@/components/notification.vue'
 import { useUserStore } from '@/stores/user';
 import { socket } from '@/services/socket';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 
 
 const router = useRouter();
@@ -21,6 +21,24 @@ const isFormValid = computed(() => {
     return isValidEmail.value && password.value.trim() !== '';
 });
 
+const route = useRoute()
+
+onMounted(() =>{
+    const notice = route.query.notice
+    const type = route.query.type
+
+    if (typeof notice === 'string' && notice) {
+        notificationRef.value?.make_notification({
+        success: type === 'success',
+        status: type === 'success' ? 200 : 400,
+        message: notice,
+        error: type === 'success' ? undefined : { code: 'Vérification', message: notice },
+    })
+    router.replace({ path: '/login', query: {} })
+  }
+})
+
+
 async function handleclick() {
     if (!isFormValid.value) return;
 
@@ -29,6 +47,12 @@ async function handleclick() {
         const result1 = result.data ?? result
         console.log("Réponse login reçue :", !!result1.access_token);
         console.log("Utilisateur reçu :", !!result1.user);
+        if(!result.success) {
+            notificationRef.value?.make_notification({
+                error: 'plaf'
+            })
+            return
+        }
         if (!result1.user || !result1.access_token) {
             console.error('answerd format unknow :', result1)
             notificationRef.value?.make_notification({

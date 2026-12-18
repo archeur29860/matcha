@@ -16,7 +16,7 @@ export async function login(email:string, password:string){
 
 
     if (!response.ok) {
-        console.error('Erreur HTTP:', response.status, data.error);
+        console.error('Error HTTP:', response.status, data.error);
         return data;
     }
 

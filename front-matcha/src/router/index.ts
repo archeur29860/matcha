@@ -11,6 +11,7 @@ import LoginPage from '@/vues/auth/LoginPage.vue'
 import SignupPage from '@/vues/auth/SignupPage.vue'
 import ProfilePage from '@/vues/auth/ProfilePage.vue'
 import ConvBrowser from '@/vues/navigation/ConvBrowser.vue'
+import VerifyEmailPage from '@/vues/auth/VerifyEmailPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -87,6 +88,11 @@ const router = createRouter({
       path: '/profile',
       name: 'Profile-page',
       component: ProfilePage
+    },
+    {
+      path: '/verify',
+      name: 'verify-email',
+      component: VerifyEmailPage,
     }
   ],
 })

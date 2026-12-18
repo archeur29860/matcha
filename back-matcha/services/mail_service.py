@@ -27,7 +27,6 @@ def send_welcome_verif(email_address: str, token: str, expire_at):
 
 
 
-
 # def send_reset_pwd(email_address):
 #     msg = Message(
 #         subject="Reinitiate password",

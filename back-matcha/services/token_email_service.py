@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from services.mail_service import send_welcome_verif
 from database.connection import get_db
-from utils.exceptions import ConflictError
+from utils.exceptions import ConflictError, AppError
 
 def generate_token(expire_min: int = 10):
     tok = secrets.token_urlsafe(32)
@@ -67,38 +67,44 @@ def verify_email_token(token):
             )
             user = cursor.fetchone()
 
-        db.commit()
+            db.commit()
 
-        if not user:
-            raise AppError(
-                code="INVALID_VERIFICATION_TOKEN",
-                message="Invalid or expired verification token",
-                status_code=400,
+            if not user:
+                raise AppError(
+                    code="INVALID_VERIFICATION_TOKEN",
+                    message="Invalid or expired verification token",
+                    status_code=400,
+                )
+            
+
+            if user["expired"]:
+                raise AppError(
+                    code="VERIFICATION_TOKEN_EXPIRED",
+                    message="Verification token expired",
+                    status_code=400,
+                )
+
+            cursor.execute(
+                """
+                UPDATE users
+                SET is_verified = TRUE,
+                    verif_token_hash = NULL,
+                    verif_token_expires = NULL
+                WHERE id = %s
+                RETURNING id, email, is_verified
+                """,
+                (user["id"],),
             )
-        
+            verified_user = cursor.fetchone()
 
-        if user["expired"]:
-            raise AppError(
-                code="VERIFICATION_TOKEN_EXPIRED",
-                message="Verification token expired",
-                status_code=400,
-            )
+            db.commit()
+            return {"id": str(verified_user["id"]),
+                "email": verified_user["email"],
+                "verified": verified_user["is_verified"] }
 
-        cursor.execute(
-            """
-            UPDATE users
-            SET is_verified = TRUE
-            WHERE id = %s
-            RETURNING id, email, is_verified
-            """,
-            (user["id"],),
-        )
-        verified_user = cursor.fetchone()
-
-        db.commit()
-        return {"id": str(verified_user["id"]),
-            "email": verified_user["email"],
-            "verified": verified_user["is_verified"] }
+    except AppError:
+        db.rollback()
+        raise
 
     except Exception:
         db.rollback()

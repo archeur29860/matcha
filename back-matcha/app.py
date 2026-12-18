@@ -33,6 +33,7 @@ FRONTEND_ORIGIN = os.getenv(
     "FRONTEND_ORIGIN",
     "http://localhost:5174",
 )
+ALLOWED_ORIGINS = [FRONTEND_ORIGIN, "http://127.0.0.1:5174", "http://localhost:5174"]
 
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY",
@@ -40,8 +41,8 @@ app.config["SECRET_KEY"] = os.environ.get(
 )
 
 CORS(
-    app,
-    origins=[FRONTEND_ORIGIN],
+    app, 
+    origins=ALLOWED_ORIGINS
 )
 
 # ---------------------------------------------------------------------------
@@ -50,7 +51,7 @@ CORS(
 
 socketio = SocketIO(
     app,
-    cors_allowed_origins=[FRONTEND_ORIGIN],
+    cors_allowed_origins=ALLOWED_ORIGINS,
     async_mode="threading",
     logger=True,
     engineio_logger=False,
