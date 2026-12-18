@@ -58,11 +58,7 @@ const onSubmit = handleSubmit(async (form) => {
         const auth = await login(form.email, form.password)
         const result = auth?.data
         if (!result?.access_token || !result?.user) {
-            notificationRef.value?.make_notification({
-                error: { code: 'LOGIN_FAILED',
-                message: 'Creation account, but there is a connection error' },
-            status: 401,
-        })
+            notificationRef.value?.make_notification(auth)
         return
     }
         

@@ -11,6 +11,9 @@ from utils.response import error
 PUBLIC_ROUTES = {
     "auth.login",
     "auth.register",
+    "auth.verify_email",
+    "auth.resend_verif",
+    "verif_email.verif_email",
     "pictures.get_picture"
 }
 

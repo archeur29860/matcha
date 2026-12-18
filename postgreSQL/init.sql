@@ -18,6 +18,10 @@ CREATE TABLE IF NOT EXISTS users (
   last_connection DATE,
   is_online BOOLEAN DEFAULT false,
   signaled INTEGER DEFAULT 0,
+  is_verified BOOLEAN DEFAULT false,
+  verif_token_hash VARCHAR(255),
+  verif_token_expires TIMESTAMP,
+
 
   --- PK ---
   PRIMARY KEY (id)

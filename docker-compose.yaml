@@ -16,10 +16,26 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       NB_FAKE_PROFILE: ${NB_FAKE_PROFILE}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      MAIL_SERVER: ${MAIL_SERVER}
+      MAIL_PORT: ${MAIL_PORT} 
+      MAIL_USE_TLS: ${MAIL_USE_TLS} 
+      MAIL_DEFAULT_SENDER: ${MAIL_DEFAULT_SENDER} 
     networks:
       - webapp-net
     container_name: matcha_app
       
+  mailpit:
+      image: axllent/mailpit
+      container_name: matcha_mailpit
+      restart: unless-stopped
+      volumes:
+          - ./data:/data
+      ports:
+          - "8025:8025"
+          - "1025:1025"
+      networks:
+        - webapp-net
+
   db:
     build:
       context: ./postgreSQL
@@ -56,6 +72,7 @@ services:
     networks:
       - webapp-net
     container_name: matcha_front
+
 
 volumes:
   postgres_data:
